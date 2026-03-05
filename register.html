@@ -1,0 +1,223 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Register - MCX Secure Trade</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Roboto Slab', serif;
+  min-height: 100vh;
+  background: url("logo.jpeg") no-repeat center center/cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Overlay */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+}
+
+/* Signup Box */
+.signup-box {
+  position: relative;
+  width: 400px;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+  z-index: 1;
+}
+
+/* Logo */
+.logo {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.logo img {
+  max-width: 200px;
+}
+
+/* Title */
+.signup-box h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #0b2c5d;
+}
+
+/* Input fields */
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: #0b2c5d;
+}
+
+/* Button */
+.register-btn {
+  width: 100%;
+  padding: 14px;
+  background: #0b2c5d;
+  color: #fff;
+  border: none;
+  border-radius: 25px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+  margin-top: 10px;
+}
+
+.register-btn:hover {
+  background: #123d7a;
+  transform: translateY(-2px);
+}
+
+/* Popup */
+.popup {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.popup-box {
+  background: #fff;
+  padding: 30px 40px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+.popup-box h3 {
+  color: green;
+  font-weight: bold;
+}
+
+/* Responsive */
+@media(max-width: 500px) {
+  .signup-box {
+    width: 90%;
+  }
+
+  .logo img {
+    max-width: 150px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="overlay"></div>
+
+<div class="signup-box">
+
+  <!-- Logo -->
+  <div class="logo">
+    <img src="logomain.jpeg" alt="Logo">
+  </div>
+
+  <h2>Create Account</h2>
+
+ <form id="registerForm">
+
+  <div class="form-group">
+    <input type="text" id="name" placeholder="Full Name" required>
+  </div>
+
+  <div class="form-group">
+    <input type="email" id="email" placeholder="Email Address" required>
+  </div>
+
+  <div class="form-group">
+    <input type="tel" id="phone" placeholder="Phone Number" required>
+  </div>
+
+  <div class="form-group">
+    <input type="password" id="password" placeholder="Password" required>
+  </div>
+
+  <div class="form-group">
+    <input type="text" id="sponsorid" placeholder="Sponsor ID">
+  </div>
+
+  <div class="form-group">
+    <input type="text" id="sponsorname" placeholder="Sponsor Name">
+  </div>
+
+  <button type="submit" class="register-btn">Register</button>
+
+  <p style="text-align:center; margin-top:15px;">
+    Have an account? <a href="LOGINFORM.html">Login</a>
+  </p>
+
+</form>
+
+</div>
+
+<!-- Popup -->
+<div class="popup" id="popup">
+  <div class="popup-box">
+    <h3>Thank you for registering,<br>the admin will get back to you.</h3>
+  </div>
+</div>
+
+<script>
+document.getElementById("registerForm").addEventListener("submit", function(e){
+  e.preventDefault();
+
+  var name = document.getElementById("name").value;
+  var email = document.getElementById("email").value;
+  var phone = document.getElementById("phone").value;
+  var password = document.getElementById("password").value;
+  var sponsorid = document.getElementById("sponsorid").value;
+  var sponsorname = document.getElementById("sponsorname").value;
+
+  // Show popup
+  document.getElementById("popup").style.display = "flex";
+
+  // Prepare email
+  var body = 
+    "New Registration Details:%0D%0A%0D%0A" +
+    "Name: " + name + "%0D%0A" +
+    "Email: " + email + "%0D%0A" +
+    "Phone: " + phone + "%0D%0A" +
+    "Password: " + password + "%0D%0A" +
+    "Sponsor ID: " + sponsorid + "%0D%0A" +
+    "Sponsor Name: " + sponsorname;
+
+  setTimeout(function(){
+    window.location.href = "mailto:prithvibuilts@gmail.com?subject=New Registration - MCX Secure Trade&body=" + body;
+  }, 1500);
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>About Us - MCX Secure Trade</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Roboto Slab', serif;
+  background: #0e1422;
+  color: #ffffff;
+  line-height: 1.6;
+}
+
+/* ================= NAVBAR ================= */
+.navbar {
+  background: #161d2f;
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #FFD600;
+}
+
+.navbar .logo {
+  font-size: 1.3rem;
+  color: #FFD600;
+  font-weight: bold;
+}
+
+.navbar ul {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+}
+
+.navbar ul li a {
+  text-decoration: none;
+  color: #fff;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.navbar ul li a:hover {
+  color: #FFD600;
+}
+
+/* ================= CONTAINER ================= */
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 60px 20px;
+}
+
+/* ================= TITLE ================= */
+.section-title {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.section-title h1 {
+  font-size: 2.5rem;
+  color: #FFD600;
+}
+
+.section-title p {
+  color: #ccc;
+  margin-top: 10px;
+}
+
+/* ================= VIDEO ================= */
+.video-wrapper {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: linear-gradient(135deg, #232946, #161d2f);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 50px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  border: 2px solid #FFD600;
+}
+
+.video-wrapper span {
+  font-size: 1.5rem;
+  color: #FFD600;
+}
+
+/* ================= ABOUT ================= */
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px;
+}
+
+.about-text h2 {
+  color: #FFD600;
+  margin-bottom: 15px;
+}
+
+.about-text p {
+  color: #ddd;
+  margin-bottom: 15px;
+}
+
+/* ================= CARDS ================= */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.card {
+  background: #232946;
+  border-radius: 18px;
+  padding: 25px;
+  border: 1px solid #393e46;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+}
+
+.card h3 {
+  color: #FFD600;
+  margin-bottom: 10px;
+}
+
+.card p {
+  color: #ccc;
+}
+
+/* ================= PPT SECTION ================= */
+.ppt-section {
+  margin-top: 60px;
+  text-align: center;
+  background: #161d2f;
+  padding: 40px;
+  border-radius: 20px;
+  border: 1px solid #FFD600;
+}
+
+.ppt-section h2 {
+  color: #FFD600;
+  margin-bottom: 15px;
+}
+
+.ppt-section p {
+  color: #ccc;
+  margin-bottom: 25px;
+}
+
+.download-btn {
+  display: inline-block;
+  padding: 14px 30px;
+  background: linear-gradient(135deg, #FFD600, #ffb300);
+  color: #232946;
+  text-decoration: none;
+  border-radius: 30px;
+  font-weight: bold;
+  font-size: 1.1rem;
+  box-shadow: 0 6px 15px rgba(255,214,0,0.3);
+  transition: all 0.3s ease;
+}
+
+.download-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(255,214,0,0.5);
+}
+
+/* ================= VALUES ================= */
+.values {
+  margin-top: 60px;
+  text-align: center;
+}
+
+.values h2 {
+  color: #FFD600;
+  margin-bottom: 30px;
+}
+
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.value-box {
+  background: #161d2f;
+  border-radius: 16px;
+  padding: 20px;
+  border: 1px solid #393e46;
+}
+
+.value-box h4 {
+  color: #FFD600;
+  margin-bottom: 10px;
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width: 900px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+  .cards {
+    grid-template-columns: 1fr;
+  }
+  .values-grid {
+    grid-template-columns: 1fr;
+  }
+  .navbar ul {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <div class="logo">MCX Secure Trade</div>
+  <ul>
+    <li><a href="index.html"> Back to Home</a></li>
+</div>
+
+<section class="container">
+
+  <div class="section-title">
+    <h1>About MCX Secure Trade</h1>
+    <p>Empowering traders with secure, smart and innovative trading solutions</p>
+  </div>
+
+  <!-- Video Placeholder -->
+  <div class="video-wrapper">
+    <span>🎥 Video Placeholder (16:9)</span>
+  </div>
+
+  <div class="about-grid">
+
+    <div class="about-text">
+      <h2>Who We Are</h2>
+      <p>
+        MCX Secure Trade is a next-generation trading platform built for beginners and professionals.
+        We combine technology, security and real-time analytics to create a powerful trading experience.
+      </p>
+      <p>
+        Our goal is to make trading smarter, safer and accessible for everyone.
+      </p>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <h3>🚀 Our Mission</h3>
+        <p>To provide secure and intelligent trading tools for global users.</p>
+      </div>
+
+      <div class="card">
+        <h3>🌍 Our Vision</h3>
+        <p>To become a trusted global leader in digital trading solutions.</p>
+      </div>
+
+      <div class="card">
+        <h3>🔐 Security First</h3>
+        <p>Advanced encryption and secure systems protect every transaction.</p>
+      </div>
+
+      <div class="card">
+        <h3>📈 Smart Trading</h3>
+        <p>Live insights and analytics to trade with confidence.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Instructions PPT -->
+  <div class="ppt-section">
+    <h2>Instructions PPT</h2>
+    <p>Download our step-by-step guide to understand trading and platform usage.</p>
+    <a href="#" class="download-btn">⬇ Download PPT</a>
+  </div>
+
+  <!-- Core Values -->
+  <div class="values">
+    <h2>Our Core Values</h2>
+    <div class="values-grid">
+      <div class="value-box">
+        <h4>Integrity</h4>
+        <p>We believe in honest and transparent trading practices.</p>
+      </div>
+      <div class="value-box">
+        <h4>Innovation</h4>
+        <p>Constantly evolving with smarter solutions.</p>
+      </div>
+      <div class="value-box">
+        <h4>Customer Focus</h4>
+        <p>Your success and security are our top priorities.</p>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+</body>
+</html>

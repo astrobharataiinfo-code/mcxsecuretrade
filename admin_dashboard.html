@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - MCX Secure Trade</title>
+    <link rel="stylesheet" href="bootstrap.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background: #111;
+            color: #ffd700;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+        .container-fluid { padding: 0; }
+        
+/* Original Sidebar Design */
+        .sidebar {
+            background: #181818;
+            min-height: 100vh;
+            padding: 20px 0;
+            width: 240px;
+            position: fixed;
+            left: 0;
+            top: 0;
+            z-index: 2;
+            overflow-y: auto;
+        }
+        .sidebar .nav-link, .sidebar .nav-link.active {
+            color: #ffd700;
+            font-weight: bold;
+            background: #222;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            padding: 12px 18px;
+            font-size: 1rem;
+            transition: background 0.2s, color 0.2s;
+        }
+        .sidebar .nav-link:hover {
+            background: #ffd700;
+            color: #181818;
+        }
+        
+        /* Dashboard Header - Original */
+        .dashboard-header {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        
+        /* Original Dashboard Cards */
+        .dashboard-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+        .dashboard-card {
+            background: #222;
+            color: #ffd700;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px #00000033;
+            min-width: 0;
+            padding: 22px 16px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            transition: transform 0.15s;
+        }
+        .dashboard-card:hover {
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 4px 18px #ffd70033;
+        }
+        .dashboard-card .icon {
+            font-size: 2rem;
+            background: #ffd700;
+            color: #222;
+            border-radius: 50%;
+            padding: 12px;
+            box-shadow: 0 0 8px #ffd70044;
+            min-width: 48px;
+            text-align: center;
+        }
+        .dashboard-card .info { font-size: 1.1rem; }
+        
+        /* Original Profile */
+        .profile {
+            float: right;
+            margin-top: 10px;
+            margin-right: 10px;
+            text-align: right;
+        }
+        .profile span {
+            background: #ffd700;
+            color: #222;
+            border-radius: 50%;
+            padding: 8px 12px;
+            font-weight: bold;
+            margin-right: 6px;
+        }
+        
+        /* Original Logout & Footer */
+        .logout { color: #ffd700; margin-top: 30px; display: block; }
+        .footer { color: #ffd700; font-size: 0.9rem; margin-top: 40px; }
+        
+        /* Original Main */
+        main {
+            margin-left: 240px;
+            padding: 32px 48px 24px 48px;
+            min-height: 100vh;
+        }
+        
+        /* Original Breadcrumb */
+        .breadcrumb { background: none; color: #ffd700; margin-top: 18px; }
+        
+        /* Dropdown styles */
+        .submenu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            padding-left: 15px;
+        }
+        .submenu.show { max-height: 500px; }
+        .submenu .nav-link { padding: 10px 15px; font-size: 0.85rem; background: #1a1a1a; }
+        .arrow { transition: transform 0.3s ease; float: right; }
+        .arrow.rotate { transform: rotate(90deg); }
+        
+        /* Mobile menu toggle - Only added for responsiveness */
+        .menu-toggle { display: none; }
+
+        /* ============== RESPONSIVE STYLES ONLY ============== */
+        
+        /* Tablet and below (max-width: 1024px) */
+        @media (max-width: 1024px) {
+            .sidebar { width: 220px; }
+            main { margin-left: 220px; padding: 20px; }
+        }
+        
+        /* Mobile landscape and tablet portrait (max-width: 768px) */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+                position: fixed;
+                top: 10px;
+                left: 10px;
+                z-index: 1001;
+                background: #ffd700;
+                color: #181818;
+                border: none;
+                border-radius: 5px;
+                padding: 10px 15px;
+                font-size: 1.2rem;
+                cursor: pointer;
+            }
+            
+            .sidebar {
+                transform: translateX(-100%);
+                width: 260px;
+                transition: transform 0.3s ease;
+            }
+            
+            .sidebar.show { transform: translateX(0); }
+            
+            main {
+                margin-left: 0;
+                padding: 70px 15px 20px 15px;
+            }
+            
+            .profile {
+                text-align: left;
+                margin-top: 50px;
+                background: #222;
+                padding: 10px;
+                border-radius: 8px;
+            }
+            
+            .dashboard-header { font-size: 1.5rem; }
+            
+            .dashboard-cards {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+            
+            .dashboard-card {
+                flex-direction: column;
+                text-align: center;
+                padding: 15px 10px;
+            }
+            
+            .dashboard-card .icon {
+                font-size: 1.5rem;
+                padding: 10px;
+                min-width: 40px;
+            }
+            
+            .dashboard-card .info { font-size: 0.9rem; }
+        }
+        
+        /* Mobile portrait (max-width: 480px) */
+        @media (max-width: 480px) {
+            .sidebar { width: 100%; max-width: 300px; }
+            main { padding: 70px 10px 20px 10px; }
+            
+            .dashboard-header { font-size: 1.3rem; }
+            .dashboard-welcome { font-size: 0.9rem; }
+            
+            .dashboard-cards { grid-template-columns: 1fr; }
+            
+            .dashboard-card {
+                flex-direction: row;
+                justify-content: flex-start;
+                text-align: left;
+                padding: 15px;
+            }
+            
+            .profile { font-size: 0.85rem; }
+            .profile span { padding: 6px 10px; font-size: 0.85rem; }
+        }
+        
+        /* Large screens (min-width: 1200px) */
+        @media (min-width: 1200px) {
+            .sidebar { width: 260px; }
+            main { margin-left: 260px; padding: 40px 60px; }
+            .dashboard-header { font-size: 2.2rem; }
+        }
+        
+        /* Extra large screens */
+        @media (min-width: 1400px) {
+            .sidebar { width: 280px; }
+            main { margin-left: 280px; }
+            .dashboard-cards { grid-template-columns: repeat(4, 1fr); }
+        }
+        
+        /* Landscape mobile optimization */
+        @media (max-height: 500px) and (orientation: landscape) {
+            .sidebar { height: 100vh; overflow-y: scroll; }
+            main { padding-top: 60px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Mobile menu toggle button -->
+    <button class="menu-toggle" onclick="toggleSidebar()">
+        <i class="fas fa-bars"></i>
+    </button>
+    
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar - Original Design -->
+            <nav class="col-md-2 sidebar" id="sidebar">
+                <div class="mb-4 text-center">
+                    <img src="logo.jpeg" alt="Logo" style="width:48px;">
+                    <div style="font-size:1.3rem;font-weight:bold;">MCX<br><span style="font-size:0.9rem;font-weight:normal;">Secure Trade</span></div>
+                </div>
+                <ul class="nav flex-column">
+                    <li class="nav-item"><a class="nav-link active" href="admin_dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="deposit_usdt.html"><i class="fas fa-wallet"></i> Deposit USDT</a></li>
+                    <li class="nav-item"><a class="nav-link" href="buy_package.html"><i class="fas fa-shopping-cart"></i> Buy Package</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link" href="#" onclick="toggleDropdown('withdrawal-submenu', this)">
+                            <i class="fas fa-money-bill-wave"></i> Withdrawal <span class="arrow">&#9654;</span>
+                        </a>
+                        <ul class="submenu" id="withdrawal-submenu">
+                            <li><a class="nav-link" href="withdrawincome.html">&#8226; Income Withdrawal</a></li>
+                            <li><a class="nav-link" href="principalwithdrawal.html">&#8226; Principal Withdrawal</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link" href="#" onclick="toggleDropdown('account-submenu', this)">
+                            <i class="fas fa-user"></i> Account <span class="arrow">&#9654;</span>
+                        </a>
+                        <ul class="submenu" id="account-submenu">
+                            <li><a class="nav-link" href="updateprofile.html">&#8226; Update Profile</a></li>
+                            <li><a class="nav-link" href="updatepassword.html">&#8226; Update Password</a></li>
+                            <li><a class="nav-link" href="updatepin.html">&#8226; Update PIN</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link" href="#" onclick="toggleDropdown('earnings-submenu', this)">
+                            <i class="fas fa-chart-line"></i> Earnings <span class="arrow">&#9654;</span>
+                        </a>
+                        <ul class="submenu" id="earnings-submenu">
+                            <li><a class="nav-link" href="roi_income.html">&#8226; ROI Income</a></li>
+                            <li><a class="nav-link" href="level_income.html">&#8226; Level Income</a></li>
+                            <li><a class="nav-link" href="rewards.html">&#8226; Rewards</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="#"><i class="fas fa-users"></i> Community</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#"><i class="fas fa-headset"></i> Support</a></li>
+                </ul>
+                <a href="#" class="logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                <div class="footer text-center">© 2025 MCX Secure Trade</div>
+            </nav>
+            
+            <!-- Main Content - Original Design -->
+            <main class="col-md-10 ms-sm-auto px-4">
+                <div class="profile">
+                    <span>SA</span> Support - <b>Admin</b><br>
+                    DST354170
+                </div>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="#" style="color:#ffd700;">Home</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Dashboard</li>
+                    </ol>
+                </nav>
+                <div class="dashboard-header">Dashboard</div>
+                <div class="dashboard-welcome" style="font-size:1.2rem;margin-bottom:30px;">Welcome To MCX Secure Trade, Trade smarter with advanced tools, secure transactions, and ...</div>
+                
+                <div class="dashboard-cards">
+                    <div class="dashboard-card">
+                        <div class="icon"><i class="fas fa-shopping-cart"></i></div>
+                        <div class="info">
+                            <div style="font-size:1.5rem;">$0</div>
+                            <div>MY PACKAGE</div>
+                        </div>
+                    </div>
+                    <div class="dashboard-card">
+                        <div class="icon"><i class="fas fa-dollar-sign"></i></div>
+                        <div class="info">
+                            <div style="font-size:1.5rem;">$0.00</div>
+                            <div>TOTAL INCOME</div>
+                        </div>
+                    </div>
+                    <div class="dashboard-card">
+                        <div class="icon"><i class="fas fa-dollar-sign"></i></div>
+                        <div class="info">
+                            <div style="font-size:1.5rem;">$0.00</div>
+                            <div>TOTAL WITHDRAWAL</div>
+                        </div>
+                    </div>
+                    <div class="dashboard-card">
+                        <div class="icon"><i class="fas fa-credit-card"></i></div>
+                        <div class="info">
+                            <div style="font-size:1.5rem;">$0</div>
+                            <div>TOPUP BALANCE</div>
+                        </div>
+                    </div>
+                    <div class="dashboard-card">
+                        <div class="icon"><i class="fas fa-dollar-sign"></i></div>
+                        <div class="info">
+                            <div style="font-size:1.5rem;">$0.00</div>
+                            <div>ROI INCOME</div>
+                        </div>
+                    </div>
+                    <div class="dashboard-card">
+                        <div class="icon"><i class="fas fa-dollar-sign"></i></div>
+                        <div class="info">
+                            <div style="font-size:1.5rem;">$0.00</div>
+                            <div>LEVEL INCOME</div>
+                        </div>
+                    </div>
+                    <div class="dashboard-card">
+                        <div class="icon"><i class="fas fa-dollar-sign"></i></div>
+                        <div class="info">
+                            <div style="font-size:1.5rem;">$0.00</div>
+                            <div>RANK REWARD</div>
+                        </div>
+                    </div>
+                    <div class="dashboard-card">
+                        <div class="icon"><i class="fas fa-dollar-sign"></i></div>
+                        <div class="info">
+                            <div style="font-size:1.5rem;">$0.00</div>
+                            <div>RANK BONUS</div>
+                        </div>
+                    </div>
+                    <div class="dashboard-card">
+                        <div class="icon"><i class="fas fa-user"></i></div>
+                        <div class="info">
+                            <div style="font-size:1.5rem;">MY RANK</div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    
+    <script>
+    function toggleSidebar() {
+        document.getElementById('sidebar').classList.toggle('show');
+    }
+    
+    function toggleDropdown(submenuId, link) {
+        event.preventDefault();
+        event.stopPropagation();
+        
+        document.querySelectorAll('.submenu').forEach(function(menu) {
+            if (menu.id !== submenuId) {
+                menu.classList.remove('show');
+                if (menu.previousElementSibling && menu.previousElementSibling.querySelector('.arrow')) {
+                    menu.previousElementSibling.querySelector('.arrow').classList.remove('rotate');
+                }
+            }
+        });
+        
+        var submenu = document.getElementById(submenuId);
+        var arrow = link.querySelector('.arrow');
+        
+        if (submenu.classList.contains('show')) {
+            submenu.classList.remove('show');
+            arrow.classList.remove('rotate');
+        } else {
+            submenu.classList.add('show');
+            arrow.classList.add('rotate');
+        }
+    }
+    
+    document.addEventListener('click', function(event) {
+        var sidebar = document.getElementById('sidebar');
+        var toggle = document.querySelector('.menu-toggle');
+        
+        if (window.innerWidth <= 768) {
+            if (!sidebar.contains(event.target) && !toggle.contains(event.target)) {
+                sidebar.classList.remove('show');
+            }
+        }
+    });
+    
+    window.addEventListener('resize', function() {
+        var sidebar = document.getElementById('sidebar');
+        if (window.innerWidth > 768) {
+            sidebar.classList.remove('show');
+        }
+    });
+    </script>
+</body>
+</html>

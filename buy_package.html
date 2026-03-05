@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buy Index - DHAN Secure Trade</title>
+    <link rel="stylesheet" href="bootstrap.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { background: #111; color: #ffd700; font-family: 'Segoe UI', Arial, sans-serif; }
+        .container-fluid { padding: 0; }
+        
+        /* Original Sidebar */
+        .sidebar { background: #181818; min-height: 100vh; padding: 20px 0; width: 240px; position: fixed; left: 0; top: 0; z-index: 2; }
+        .sidebar .nav-link, .sidebar .nav-link.active { color: #ffd700; font-weight: bold; background: #222; margin-bottom: 10px; border-radius: 8px; padding: 12px 18px; font-size: 1rem; transition: background 0.2s, color 0.2s; }
+        .sidebar .nav-link:hover { background: #ffd700; color: #181818; }
+        
+        /* Original Main */
+        main { margin-left: 240px; padding: 32px 48px 24px 48px; min-height: 100vh; }
+        
+        /* Original Card */
+        .buy-card { background: #191919; border-radius: 16px; box-shadow: 0 2px 18px #00000044; padding: 36px 32px 32px 32px; margin-bottom: 32px; border: 1px solid #333; }
+        .buy-title { font-size: 2rem; font-weight: bold; color: #ffd700; margin-bottom: 24px; }
+        
+        /* Original Form */
+        .buy-form label { color: #ffd700; font-weight: bold; margin-bottom: 8px; }
+        .buy-form input { width: 100%; background: #222; color: #ffd700; border: 1px solid #ffd700; border-radius: 8px; padding: 12px 14px; margin-bottom: 18px; }
+        .buy-form button { background: #ffd700; color: #222; border: none; border-radius: 8px; padding: 10px 28px; font-size: 1.1rem; font-weight: bold; margin-right: 18px; transition: background 0.2s; }
+        .buy-form button:hover { background: #fff; color: #222; }
+        
+        /* Original Profile */
+        .profile { float: right; margin-top: 10px; margin-right: 10px; text-align: right; }
+        .profile span { background: #ffd700; color: #222; border-radius: 50%; padding: 8px 12px; font-weight: bold; margin-right: 6px; }
+        
+        /* Original History */
+        .buy-history { margin-top: 32px; }
+        .buy-history-title { color: #ffd700; font-size: 1.2rem; margin-bottom: 12px; }
+        .buy-history-table { width: 100%; background: #181818; color: #ffd700; border-radius: 8px; border: 1px solid #333; overflow: hidden; }
+        .buy-history-table th, .buy-history-table td { padding: 12px 10px; text-align: center; }
+        .buy-history-table th { background: #222; color: #ffd700; }
+        .no-data { color: #fff; padding: 18px; }
+        
+        /* Original Footer */
+        .logout { color: #ffd700; margin-top: 30px; display: block; }
+        .footer { color: #ffd700; font-size: 0.9rem; margin-top: 40px; }
+        
+        /* Dropdown */
+        .submenu { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; padding-left: 15px; }
+        .submenu.show { max-height: 500px; }
+        .submenu .nav-link { padding: 10px 15px; font-size: 0.85rem; background: #1a1a1a; }
+        .arrow { transition: transform 0.3s ease; float: right; }
+        .arrow.rotate { transform: rotate(90deg); }
+        
+        /* Mobile toggle */
+        .menu-toggle { display: none; }
+        
+        /* ============== RESPONSIVE ONLY ============== */
+        @media (max-width: 1024px) { .sidebar { width: 220px; } main { margin-left: 220px; padding: 20px; } }
+        @media (max-width: 768px) {
+            .menu-toggle { display: block; position: fixed; top: 10px; left: 10px; z-index: 1001; background: #ffd700; color: #181818; border: none; border-radius: 5px; padding: 10px 15px; font-size: 1.2rem; cursor: pointer; }
+            .sidebar { transform: translateX(-100%); width: 260px; transition: transform 0.3s ease; }
+            .sidebar.show { transform: translateX(0); }
+            main { margin-left: 0; padding: 70px 15px 20px 15px; }
+            .profile { text-align: left; margin-top: 50px; background: #222; padding: 10px; border-radius: 8px; }
+            .buy-title { font-size: 1.5rem; }
+            .buy-card { padding: 20px 15px; }
+            .form-btns { flex-direction: column; }
+            .buy-form button { width: 100%; margin-bottom: 10px; }
+        }
+        @media (max-width: 480px) { .sidebar { width: 100%; max-width: 300px; } main { padding: 70px 10px 20px 10px; } .buy-title { font-size: 1.3rem; } .profile { font-size: 0.85rem; } }
+        @media (min-width: 1200px) { .sidebar { width: 260px; } main { margin-left: 260px; padding: 40px 60px; } }
+        @media (min-width: 1400px) { .sidebar { width: 280px; } main { margin-left: 280px; } }
+    </style>
+</head>
+<body>
+    <button class="menu-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+    <div class="container-fluid">
+        <div class="row">
+            <nav class="col-md-2 sidebar" id="sidebar">
+                <div class="mb-4 text-center"><img src="logo.jpeg" alt="Logo" style="width:48px;"><div style="font-size:1.3rem;font-weight:bold;">MCX<br><span style="font-size:0.9rem;font-weight:normal;">Secure Trade</span></div></div>
+                <ul class="nav flex-column">
+                    <li class="nav-item"><a class="nav-link" href="admin_dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="deposit_usdt.html"><i class="fas fa-wallet"></i> Deposit USDT</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="buy_package.html"><i class="fas fa-shopping-cart"></i> Buy Package</a></li>
+                    <li class="nav-item dropdown"><a class="nav-link" href="#" onclick="toggleDropdown('withdrawal-submenu', this)"><i class="fas fa-money-bill-wave"></i> Withdrawal <span class="arrow">&#9654;</span></a><ul class="submenu" id="withdrawal-submenu"><li><a class="nav-link" href="withdrawincome.html">&#8226; Income Withdrawal</a></li><li><a class="nav-link" href="principalwithdrawal.html">&#8226; Principal Withdrawal</a></li></ul></li>
+                    <li class="nav-item dropdown"><a class="nav-link" href="#" onclick="toggleDropdown('account-submenu', this)"><i class="fas fa-user"></i> Account <span class="arrow">&#9654;</span></a><ul class="submenu" id="account-submenu"><li><a class="nav-link" href="updateprofile.html">&#8226; Update Profile</a></li><li><a class="nav-link" href="updatepassword.html">&#8226; Update Password</a></li><li><a class="nav-link" href="updatepin.html">&#8226; Update PIN</a></li></ul></li>
+                    <li class="nav-item dropdown"><a class="nav-link" href="#" onclick="toggleDropdown('earnings-submenu', this)"><i class="fas fa-chart-line"></i> Earnings <span class="arrow">&#9654;</span></a><ul class="submenu" id="earnings-submenu"><li><a class="nav-link" href="roi_income.html">&#8226; ROI Income</a></li><li><a class="nav-link" href="level_income.html">&#8226; Level Income</a></li><li><a class="nav-link" href="rewards.html">&#8226; Rewards</a></li></ul></li>
+                    <li class="nav-item"><a class="nav-link" href="#"><i class="fas fa-users"></i> Community</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#"><i class="fas fa-headset"></i> Support</a></li>
+                </ul>
+                <a href="#" class="logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                <div class="footer text-center">© 2025 MCX Secure Trade</div>
+            </nav>
+            <main class="col-md-10 ms-sm-auto px-4">
+                <div class="profile"><span>SA</span> Support - AstroBharatAI<br>DST354170</div>
+                <div class="buy-card">
+                    <div class="buy-title">Buy Index</div>
+                    <form class="buy-form">
+                        <label>Wallet Balance</label><input type="text" id="wallet-balance" value="0" readonly>
+                        <label>User Id</label><input type="text" id="user-id" placeholder="Enter User ID">
+                        <label>User Name</label><input type="text" id="user-name">
+                        <label>Package Amount</label>
+                        <select id="package-amount" style="width:100%;background:#222;color:#ffd700;border:1px solid #ffd700;border-radius:8px;padding:12px 14px;margin-bottom:18px;">
+                            <option>$100</option><option>$350</option><option>$500</option><option>$750</option><option>$1000</option><option>$1500</option><option>$2500</option><option>$3500</option><option>$5000</option><option>$6500</option><option>$8000</option><option>$10000</option>
+                        </select>
+                        <div class="form-btns" style="display:flex;justify-content:flex-end;gap:18px;margin-top:10px;">
+                            <button type="submit">Submit</button>
+                            <button type="button" style="background:#181818;color:#ffd700;border:1px solid #ffd700;" onclick="this.form.reset()">Cancel</button>
+                        </div>
+                    </form>
+                    <div class="buy-history"><div class="buy-history-title">Topup History</div><table class="buy-history-table"><thead><tr><th>S NO.</th><th>USERID</th><th>AMOUNT</th><th>DATE</th></tr></thead><tbody><tr><td colspan="4" class="no-data">No Data Found</td></tr></tbody></table></div>
+                </div>
+            </main>
+        </div>
+    </div>
+    <script>
+    function toggleSidebar() { document.getElementById('sidebar').classList.toggle('show'); }
+    function toggleDropdown(submenuId, link) { event.preventDefault(); event.stopPropagation(); document.querySelectorAll('.submenu').forEach(function(menu) { if (menu.id !== submenuId) { menu.classList.remove('show'); if (menu.previousElementSibling && menu.previousElementSibling.querySelector('.arrow')) menu.previousElementSibling.querySelector('.arrow').classList.remove('rotate'); } }); var submenu = document.getElementById(submenuId); var arrow = link.querySelector('.arrow'); if (submenu.classList.contains('show')) { submenu.classList.remove('show'); arrow.classList.remove('rotate'); } else { submenu.classList.add('show'); arrow.classList.add('rotate'); } }
+    document.addEventListener('click', function(event) { var sidebar = document.getElementById('sidebar'); var toggle = document.querySelector('.menu-toggle'); if (window.innerWidth <= 768) { if (!sidebar.contains(event.target) && !toggle.contains(event.target)) sidebar.classList.remove('show'); } });
+    window.addEventListener('resize', function() { if (window.innerWidth > 768) document.getElementById('sidebar').classList.remove('show'); });
+    </script>
+</body>
+</html>

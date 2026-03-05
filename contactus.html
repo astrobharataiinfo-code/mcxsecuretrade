@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Contact Us - MCX Secure Trade</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Roboto Slab', serif;
+  background: #0e1422;
+  color: #fff;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  background: #161d2f;
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #FFD600;
+}
+
+.navbar h2 {
+  color: #FFD600;
+}
+
+.navbar a {
+  text-decoration: none;
+  color: #232946;
+  background: #FFD600;
+  padding: 8px 20px;
+  border-radius: 20px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.navbar a:hover {
+  background: #ffb300;
+}
+
+/* ===== CONTAINER ===== */
+.container {
+  max-width: 800px;
+  margin: auto;
+  padding: 60px 20px;
+}
+
+/* ===== TITLE ===== */
+.title {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.title h1 {
+  color: #FFD600;
+  margin-bottom: 10px;
+}
+
+/* ===== FORM ===== */
+.contact-box {
+  background: #161d2f;
+  padding: 30px;
+  border-radius: 20px;
+  border: 1px solid #FFD600;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  color: #FFD600;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #393e46;
+  background: #0e1422;
+  color: #fff;
+  font-size: 1rem;
+}
+
+input:focus, textarea:focus {
+  outline: none;
+  border-color: #FFD600;
+}
+
+textarea {
+  resize: none;
+  height: 120px;
+}
+
+/* ===== BUTTON ===== */
+.submit-btn {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, #FFD600, #ffb300);
+  border: none;
+  border-radius: 30px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #232946;
+  cursor: pointer;
+  transition: 0.3s;
+  margin-top: 10px;
+}
+
+.submit-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(255,214,0,0.5);
+}
+
+/* ===== FOOTER INFO ===== */
+.info {
+  text-align: center;
+  margin-top: 30px;
+  color: #ccc;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width: 600px) {
+  .navbar {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <h2>MCX Secure Trade</h2>
+  <a href="index.html">← Back to Home</a>
+</div>
+
+<div class="container">
+
+  <div class="title">
+    <h1>Contact Us</h1>
+    <p>We’d love to hear from you. Please fill out the form below.</p>
+  </div>
+
+  <div class="contact-box">
+    <form>
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" placeholder="Enter your name" required>
+      </div>
+
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="Enter your email" required>
+      </div>
+
+      <div class="form-group">
+        <label>Subject</label>
+        <input type="text" placeholder="Enter subject">
+      </div>
+
+      <div class="form-group">
+        <label>Message</label>
+        <textarea placeholder="Write your message here..."></textarea>
+      </div>
+
+      <button type="submit" class="submit-btn">Send Message</button>
+    </form>
+  </div>
+
+  <div class="info">
+    <p>Email: support@mcxsecuretrade.com</p>
+    <p>Phone: +91-XXXXXXXXXX</p>
+  </div>
+
+</div>
+
+</body>
+</html>

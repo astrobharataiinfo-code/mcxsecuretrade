@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<!-- saved from url=(0073)https://www.dstrade.live/client/dashboard.php?message=Login%20Successful! -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link href="./DASHBOARD MAIN_files/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="./DASHBOARD MAIN_files/all.min.css">
+    <link rel="stylesheet" href="./DASHBOARD MAIN_files/style.css">
+    <script src="./DASHBOARD MAIN_files/ethers.umd.min.js.download"></script>
+
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Luxurious Golden Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <button class="toggle-btn" id="toggle-btn">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+
+            <div class="sidebar-header">
+                <!--<h3>Dhan Secure Trade</h3>-->
+                <img src="./DASHBOARD MAIN_files/dhan_logo.png" width="150" style="margin-bottom: 20px;">
+            </div>
+
+            <ul class="sidebar-menu" style="margin-top: 20px;">
+                <li class="nav-item">
+                    <a href="https://www.dstrade.live/client/dashboard.php" class="nav-link active">
+                        <i class="fas fa-gem"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+
+                <li class="divider"></li>
+
+                <li class="nav-item">
+                    <a href="https://www.dstrade.live/client/buy_wallet.php" class="nav-link">
+                        <i class="fas fa-wallet"></i>
+                        <span>Deposit USDT</span>
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="https://www.dstrade.live/client/upgrade.php" class="nav-link">
+                        <i class="fas fa-box-open"></i>
+                        <span>Buy Package</span>
+                    </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="https://www.dstrade.live/client/dashboard.php?message=Login%20Successful!#withdrawSubmenu" class="nav-link" data-toggle="collapse" aria-expanded="false">
+                        <i class="fas fa-coins"></i>
+                        <span>Withdrawal</span>
+                        <i class="fas fa-angle-down arrow"></i>
+                    </a>
+                    <ul class="submenu collapse" id="withdrawSubmenu">
+                        <li class="nav-item">
+                            <a href="https://www.dstrade.live/client/withdrawal.php" class="nav-link">Income Withdrawal</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="https://www.dstrade.live/client/withdrawalpr.php" class="nav-link">Principal Withdrawal</a>
+                        </li>
+                    </ul>
+                </li>
+
+                <li class="nav-item">
+                    <a href="https://www.dstrade.live/client/dashboard.php?message=Login%20Successful!#analyticsSubmenu" class="nav-link" data-toggle="collapse" aria-expanded="false">
+                        <i class="fas fa-user-circle"></i>
+                        <span>Account</span>
+                        <i class="fas fa-angle-down arrow"></i>
+                    </a>
+                    <ul class="submenu collapse" id="analyticsSubmenu">
+                        <li class="nav-item">
+                            <a href="https://www.dstrade.live/client/profile.php" class="nav-link">Update Profile</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="https://www.dstrade.live/client/changepass.php" class="nav-link">Update Password</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="https://www.dstrade.live/client/changepin.php" class="nav-link">Update PIN</a>
+                        </li>
+                    </ul>
+                </li>
+
+                <li class="nav-item">
+                    <a href="https://www.dstrade.live/client/dashboard.php?message=Login%20Successful!#clientsSubmenu" class="nav-link collapsed" data-toggle="collapse" aria-expanded="false">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Earnings</span>
+                        <i class="fas fa-angle-down arrow"></i>
+                    </a>
+                    <ul class="submenu collapse" id="clientsSubmenu">
+                        
+                        <li class="nav-item">
+                            <a href="https://www.dstrade.live/client/roiincome.php" class="nav-link">ROI Income</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="https://www.dstrade.live/client/directincome.php" class="nav-link">Level Income</a>
+                        </li>
+                        <!--<li class="nav-item">-->
+                        <!--    <a href="roilevelincome.php" class="nav-link">Team Trade Income</a>-->
+                        <!--</li>-->
+                        <li class="nav-item">
+                            <a href="https://www.dstrade.live/client/rewards.php" class="nav-link">Rewards</a>
+                        </li>
+                    </ul>
+                </li>
+
+                <li class="nav-item">
+                    <a href="https://www.dstrade.live/client/dashboard.php?message=Login%20Successful!#settingsSubmenu" class="nav-link collapsed" data-toggle="collapse" aria-expanded="false">
+                        <i class="fas fa-users"></i>
+                        <span>Community</span>
+                        <i class="fas fa-angle-down arrow"></i>
+                    </a>
+                    <ul class="submenu collapse" id="settingsSubmenu">
+                         <li class="nav-item">
+                            <a href="https://www.dstrade.live/client/direct_list.php" class="nav-link">Direct Team</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="https://www.dstrade.live/client/downline_list.php" class="nav-link">All Team </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="https://www.dstrade.live/client/levels_list.php" class="nav-link">Level Team</a>
+                        </li>
+                        
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="https://www.dstrade.live/client/dashboard.php?message=Login%20Successful!#settings1Submenu" class="nav-link collapsed" data-toggle="collapse" aria-expanded="false">
+                        <i class="fas fa-users"></i>
+                        <span>Support</span>
+                        <i class="fas fa-angle-down arrow"></i>
+                    </a>
+                    <ul class="submenu collapse" id="settings1Submenu">
+                        <li class="nav-item">
+                            <a href="https://www.dstrade.live/client/create_ticket.php" class="nav-link">Create Ticket</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="https://www.dstrade.live/client/view_ticket.php" class="nav-link">View Ticket</a>
+                        </li>
+                    </ul>
+                </li>
+
+                <li class="divider"></li>
+
+                <li class="nav-item">
+                    <a href="https://www.dstrade.live/client/include/logout.php" class="nav-link">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Logout</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <p style="color:#9AA3F5">© 2025 Dhan Secure Trade</p>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+  <div id="main-content" class="main-content">
+            <!-- Top Navbar -->
+            <nav class="top-navbar navbar navbar-expand-lg">
+                <button class="menu-toggle" id="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+
+                <div class="user-menu ms-auto">
+                    <div class="user-profile">
+                        
+                            <img src="./DASHBOARD MAIN_files/saved_resource" alt="User Avatar">
+                        <div class="user-info">
+                            <span class="user-name">Support - AstroBharatAI</span>
+                            <span class="user-id">DST354170</span>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+<style>
+        #css-only-modals {
+            position: fixed;
+            pointer-events: none;
+            left: 0;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 10000000;
+            text-align: center;
+            white-space: nowrap;
+            height: 100%;
+        }
+
+            #css-only-modals:before {
+                content: '';
+                display: inline-block;
+                height: 100%;
+                vertical-align: middle;
+                margin-right: -0.25em;
+            }
+
+        .css-only-modal-check {
+            pointer-events: auto;
+        }
+
+            .css-only-modal-check:checked ~ .css-only-modal {
+                opacity: 1;
+                pointer-events: auto;
+            }
+
+        .css-only-modal {
+            width: auto;
+            max-width: 90%;
+            background: #FFF;
+            z-index: 1;
+            display: inline-block;
+            position: relative;
+            pointer-events: auto;
+            padding: 25px;
+            text-align: right;
+            border-radius: 4px;
+            white-space: normal;
+            display: inline-block;
+            vertical-align: middle;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .css-only-modal-close {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+        }
+
+        .css-only-modal-check {
+            display: none !important;
+        }
+
+            .css-only-modal-check:checked ~ #screen-shade {
+                opacity: 0.5;
+                pointer-events: auto;
+            }
+
+        #screen-shade {
+            opacity: 0;
+            background: #000;
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            pointer-events: none;
+            transition: opacity 0.8s;
+        }
+    </style>
+    
+    <!-- popup -->
+    <div id="css-only-modals">
+        <input id="modal1" class="css-only-modal-check" type="checkbox" checked="">
+        <div class="css-only-modal">
+            <label for="modal1" class="css-only-modal-close" style="color:black">X</label>
+            <img src="./DASHBOARD MAIN_files/popup.jpg" alt="Popup" style="width:auto;max-width:100%;max-height:600px;">
+        </div>
+        <div id="screen-shade"></div>
+    </div>
+
+ <div class="content-wrapper">
+                <!-- Page Header -->
+                <div class="page-header">
+                    <h1>Dashboard</h1>
+                    <ul class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="https://www.dstrade.live/client/dashboard.php?message=Login%20Successful!#">Home</a></li>
+                        <li class="breadcrumb-item active">Dashboard</li>
+                    </ul>
+                </div>
+                                <marquee>
+                    <h2 class="title">Welcome To Dhan Secure Trade, Trade smarter with advanced tools, secure transactions, and real-time insights!</h2>
+                </marquee>
+                <div class="card-container mt-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-shopping-cart"></i>
+                                </div>
+                                <div class="stat-text">
+                                    <div class="stat-value">$0</div>
+                                    <div class="stat-label">My Package</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-dollar-sign"></i>
+                                </div>
+                                <div class="stat-text">
+                                    <div class="stat-value">$0.00</div>
+                                    <div class="stat-label">Total Income</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-dollar-sign"></i>
+                                </div>
+                                <div class="stat-text">
+                                    <div class="stat-value">$0.00</div>
+                                    <div class="stat-label">Total Withdrawal</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-wallet"></i>
+                                </div>
+                                <div class="stat-text">
+                                    <div class="stat-value">$0</div>
+                                    <div class="stat-label">Topup Balance</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    
+
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-dollar-sign"></i>
+                                </div>
+                                <div class="stat-text">
+                                    <div class="stat-value">$0.00</div>
+                                    <div class="stat-label">ROI Income</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-dollar-sign"></i>
+                                </div>
+                                <div class="stat-text">
+                                    <div class="stat-value">$0.00</div>
+                                    <div class="stat-label">Level Income</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-dollar-sign"></i>
+                                </div>
+                                <div class="stat-text">
+                                    <div class="stat-value">$0.00</div>
+                                    <div class="stat-label">Rank Reward</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-dollar-sign"></i>
+                                </div>
+                                <div class="stat-text">
+                                    <div class="stat-value">$0.00</div>
+                                    <div class="stat-label">Rank Bonus</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div class="stat-text">
+                                    <div class="stat-value">
+                                                                            </div>
+                                    <div class="stat-label">My Rank</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div class="stat-text">
+                                    <div class="stat-value">$0.00</div>
+                                    <div class="stat-label">Today Income</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                                        <div class="card">
+                        <div class="card-body">
+                            <div class="stat-card">
+                                <div class="stat-text">
+                                    <div class="stat-label">
+                                        ⚠️ Upgrade Required: Please upgrade your account to at least $1000 to unlock Level 2 to Level 7 benefits🚀
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                                        
+                                        <div class="card">
+                        <div class="card-body">
+                            <div class="stat-card">
+                                <div class="stat-text">
+                                    <div class="stat-label">
+                                        ⚠️ Upgrade alert: Please upgrade your account to at least $1000 
+                                        to unlock benefits of 🏆Rank Income and 🎁Bonus Income.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                                        
+                    
+                </div>
+
+                <div class="referral-container">
+                    <div class="user-avatar" id="userAvatar">
+                        <svg class="avatar-icon" viewBox="0 0 24 24">
+                            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path>
+                        </svg>
+                    </div>
+
+                    <div class="header-section">
+                        <svg class="share-icon" viewBox="0 0 24 24">
+                            <path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.50-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"></path>
+                        </svg>
+                        <h2 class="title">Your Premium Referral Link</h2>
+                    </div>
+
+                    <p class="subtitle">Earn exclusive rewards by sharing your golden link with friends</p>
+
+                    <div class="link-section">
+                        <a href="https://dstrade.live/register.php?sponsor=DST354170" class="referral-link" id="referralLink" target="_blank">
+                            https://dstrade.live/register.php?sponsor=DST354170                        </a>
+                        <button class="copy-button" onclick="copyToClipboard()">
+                            <svg class="copy-icon" viewBox="0 0 24 24">
+                                <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"></path>
+                            </svg>
+                            Copy Link
+                        </button>
+                    </div>
+                </div>
+                <div class="trading-panel" style="margin-top:20px;">
+                    <div class="trade-card gold">
+                        <h2 class="title">Personal Information</h2>
+                        <div class="transactions-container">
+                            <div class="table-responsive" data-pattern="priority-columns">
+                                <table class="transactions-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Particulars</th>
+                                            <th>Details</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Activation Status</td>
+                                            <td style="color: red">
+                                                <b>Not-Active</b>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>Sponsor Id</td>
+                                            <td>DST593737</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Joining Date</td>
+                                            <td>2026-02-21 18:26:52</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Package Purchase Date </td>
+                                            <td>
+                                                Not Found                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                <br>
+                <h2 class="title">Forex Cross Rate Map</h2>
+                <div class="link-section">
+                <!-- TradingView Widget BEGIN -->
+                    <div class="tradingview-widget-container" style="width: 100%; height: 400px;">
+                      <iframe scrolling="no" allowtransparency="true" frameborder="0" src="./DASHBOARD MAIN_files/saved_resource.html" title="forex cross-rates TradingView widget" lang="en" style="user-select: none; box-sizing: border-box; display: block; height: calc(100% - 32px); width: 100%;"></iframe>
+                      <div class="tradingview-widget-copyright"></div>
+                      
+                    <style>
+	.tradingview-widget-copyright {
+		font-size: 13px !important;
+		line-height: 32px !important;
+		text-align: center !important;
+		vertical-align: middle !important;
+		/* @mixin sf-pro-display-font; */
+		font-family: -apple-system, BlinkMacSystemFont, 'Trebuchet MS', Roboto, Ubuntu, sans-serif !important;
+		color: #B2B5BE !important;
+	}
+
+	.tradingview-widget-copyright .blue-text {
+		color: #2962FF !important;
+	}
+
+	.tradingview-widget-copyright a {
+		text-decoration: none !important;
+		color: #B2B5BE !important;
+	}
+
+	.tradingview-widget-copyright a:visited {
+		color: #B2B5BE !important;
+	}
+
+	.tradingview-widget-copyright a:hover .blue-text {
+		color: #1E53E5 !important;
+	}
+
+	.tradingview-widget-copyright a:active .blue-text {
+		color: #1848CC !important;
+	}
+
+	.tradingview-widget-copyright a:visited .blue-text {
+		color: #2962FF !important;
+	}
+	</style></div>
+                    <!-- TradingView Widget END -->
+                </div>
+
+    <div class="success-message" id="successMessage">
+        <svg class="check-icon" viewBox="0 0 24 24">
+            <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"></path>
+        </svg>
+        Link copied to clipboard!
+    </div>
+    <br>
+
+                
+            </div>
+        
+
+    <!-- Success Message (hidden by default) -->
+    <div class="success-message" id="successMessage">
+        <svg class="check-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"></path>
+        </svg>
+        Referral link copied to clipboard!
+    </div>
+</div>
+    </div>
+    
+    <script src="./DASHBOARD MAIN_files/main.js.download"></script>
+    <script src="./DASHBOARD MAIN_files/bootstrap.bundle.min.js.download" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+    
+   <script>
+document.addEventListener('DOMContentLoaded', function () {
+    const menuToggle = document.getElementById('menuToggle');
+    const sidebar = document.getElementById('sidebar');
+
+    if (menuToggle && sidebar) {
+        // Toggle sidebar
+        menuToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('active');
+        });
+
+        // Close sidebar on outside click
+        document.addEventListener('click', (e) => {
+            if (!sidebar.contains(e.target) && e.target !== menuToggle) {
+                sidebar.classList.remove('active');
+            }
+        });
+
+        // Prevent scrolling when sidebar opens
+        sidebar.addEventListener('transitionstart', () => {
+            if (sidebar.classList.contains('active')) {
+                document.body.style.overflow = 'hidden';
+            } else {
+                document.body.style.overflow = '';
+            }
+        });
+
+        sidebar.addEventListener('transitionend', () => {
+            if (!sidebar.classList.contains('active')) {
+                document.body.style.overflow = '';
+            }
+        });
+    }
+
+    // Submenu toggle
+    document.querySelectorAll('.has-submenu > a').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const parentMenu = this.parentElement;
+
+            // Close other submenus
+            document.querySelectorAll('.has-submenu').forEach(other => {
+                if (other !== parentMenu) {
+                    other.classList.remove('active');
+                    const submenu = other.querySelector('.sub-menu');
+                    if (submenu) submenu.classList.remove('active');
+                }
+            });
+
+            // Toggle this submenu
+            parentMenu.classList.toggle('active');
+            const submenu = parentMenu.querySelector('.sub-menu');
+            if (submenu) submenu.classList.toggle('active');
+        });
+    });
+});
+</script>
+
+
+
+
+</body></html>

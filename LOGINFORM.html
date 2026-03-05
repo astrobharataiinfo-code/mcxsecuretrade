@@ -1,0 +1,73 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+   <!--=============== REMIXICONS ===============-->
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/3.5.0/remixicon.css" crossorigin="">
+
+   <!--=============== CSS ===============-->
+   <link rel="stylesheet" href="assets/css/styles.css">
+
+   <title>MCX SECURE TRADE</title>
+</head>
+<body>
+   <div class="login">
+      <img src="logo.jpeg" alt="image" class="login__bg">
+
+      <form id="loginForm" action="admin_dashboard.html" method="GET" class="login__form">
+         <h1 class="login__title">Login</h1>
+
+         <div class="login__inputs">
+            <div class="login__box">
+               <input type="text" id="userid" placeholder="User ID" required class="login__input">
+               <i class="ri-user-fill"></i>
+            </div>
+
+            <div class="login__box">
+               <input type="password" id="password" placeholder="Password" required class="login__input">
+               <i class="ri-lock-2-fill"></i>
+            </div>
+         </div>
+
+         <div class="login__check">
+            <div class="login__check-box">
+               <input type="checkbox" class="login__check-input" id="user-check">
+               <label for="user-check" class="login__check-label">Remember me</label>
+            </div>
+
+            <a href="#" class="login__forgot">Forgot Password?</a>
+         </div>
+
+         <div id="loginError" style="color: red; margin-bottom: 10px; display: none;">
+            Wrong user id or password.
+         </div>
+
+         <button type="submit" class="login__button">Login</button>
+
+         <div class="login__register">
+            Don't have an account? <a href="register.html">Register</a>
+         </div>
+      </form>
+   </div>
+
+<script>
+document.getElementById('loginForm').addEventListener('submit', function(event) {
+   event.preventDefault();
+
+   var userid = document.getElementById('userid').value;
+   var password = document.getElementById('password').value;
+   var errorDiv = document.getElementById('loginError');
+
+   if(userid === 'MCX10511' && password === 'Admin2010') {
+      window.location.href = 'admin_dashboard.html';
+   } else {
+      errorDiv.style.display = 'block';
+      errorDiv.innerText = "Wrong user id or password.";
+   }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,230 @@
+// Clipboard copy with confetti effect
+async function copyToClipboard() {
+    const referralLinkEl = document.getElementById('referralLink');
+    const successMessage = document.getElementById('successMessage');
+
+    if (!referralLinkEl || !successMessage) return;
+
+    const referralLink = referralLinkEl.textContent.trim();
+
+    try {
+        await navigator.clipboard.writeText(referralLink);
+        successMessage.classList.add('show');
+        createConfetti();
+        setTimeout(() => successMessage.classList.remove('show'), 3000);
+    } catch (err) {
+        const textArea = document.createElement('textarea');
+        textArea.value = referralLink;
+        document.body.appendChild(textArea);
+        textArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textArea);
+
+        successMessage.classList.add('show');
+        createConfetti();
+        setTimeout(() => successMessage.classList.remove('show'), 3000);
+    }
+}
+
+// Confetti animation
+function createConfetti() {
+    const container = document.querySelector('.referral-container');
+    const colors = ['#FFD700', '#D4AF37', '#F5DEB3', '#FFFFFF'];
+
+    for (let i = 0; i < 50; i++) {
+        const confetti = document.createElement('div');
+        confetti.classList.add('confetti');
+
+        const size = Math.random() * 10 + 5;
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        const left = Math.random() * 100;
+        const animationDuration = Math.random() * 3 + 2;
+        const delay = Math.random() * 2;
+
+        confetti.style.width = `${size}px`;
+        confetti.style.height = `${size}px`;
+        confetti.style.backgroundColor = color;
+        confetti.style.left = `${left}%`;
+        confetti.style.animation = `confettiFall ${animationDuration}s ease-in ${delay}s forwards`;
+        confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+
+        container.appendChild(confetti);
+
+        setTimeout(() => {
+            confetti.remove();
+        }, (animationDuration + delay) * 1000);
+    }
+}
+
+// DOM Ready
+document.addEventListener('DOMContentLoaded', function () {
+    const toggleBtn = document.getElementById('toggle-btn');
+    const menuToggle = document.getElementById('menu-toggle');
+    const sidebar = document.getElementById('sidebar');
+    const mainContent = document.getElementById('main-content');
+
+    // Sidebar toggle
+    if (toggleBtn && sidebar && mainContent) {
+        toggleBtn.addEventListener('click', function () {
+            sidebar.classList.toggle('collapsed');
+            mainContent.classList.toggle('collapsed');
+
+            const icon = this.querySelector('i');
+            if (sidebar.classList.contains('collapsed')) {
+                icon.classList.remove('fa-chevron-left');
+                icon.classList.add('fa-chevron-right');
+            } else {
+                icon.classList.remove('fa-chevron-right');
+                icon.classList.add('fa-chevron-left');
+            }
+        });
+    }
+
+    // Format stat values
+    // document.querySelectorAll('.stat-value').forEach(el => {
+    //     const value = parseFloat(el.textContent.replace(/[^0-9.]/g, ''));
+    //     if (value >= 1e9) {
+    //         el.textContent = '$' + (value / 1e9).toFixed(0) + 'B';
+    //     } else if (value >= 1e6) {
+    //         el.textContent = '$' + (value / 1e6).toFixed(0) + 'M';
+    //     } else if (value >= 1e3) {
+    //         el.textContent = '$' + (value / 1e3).toFixed(0) + 'k';
+    //     }
+    // });
+
+    // Pie Chart logic
+    const pieChart = document.querySelector('.pie-chart');
+    const pieText = document.querySelector('.pie-text');
+    const nextText = document.querySelector('.card-body div:last-child');
+    let percentage = 30;
+
+    if (pieChart && pieText && nextText) {
+        pieText.textContent = `${percentage}%`;
+        pieChart.style.background = `conic-gradient(var(--gold-primary) ${percentage}%, var(--black-secondary) 0)`;
+
+        function updatePieChart(newPercentage) {
+            let currentPercentage = percentage;
+            const animationDuration = 1000;
+            const steps = 30;
+            const increment = (newPercentage - currentPercentage) / steps;
+            const intervalTime = animationDuration / steps;
+
+            const animationInterval = setInterval(() => {
+                currentPercentage += increment;
+                pieText.textContent = `${Math.round(currentPercentage)}%`;
+                pieChart.style.background = `conic-gradient(var(--gold-primary) ${currentPercentage}%, var(--black-secondary) 0)`;
+
+                if ((increment > 0 && currentPercentage >= newPercentage) || (increment < 0 && currentPercentage <= newPercentage)) {
+                    clearInterval(animationInterval);
+                    percentage = newPercentage;
+
+                    if (percentage < 30) {
+                        nextText.textContent = "Needs Improvement";
+                        nextText.style.color = "#F44336";
+                    } else if (percentage < 70) {
+                        nextText.textContent = "Good Progress";
+                        nextText.style.color = "#FFC107";
+                    } else {
+                        nextText.textContent = "Excellent Performance";
+                        nextText.style.color = "#4CAF50";
+                    }
+                }
+            }, intervalTime);
+        }
+
+        setTimeout(() => {
+            updatePieChart(75);
+        }, 2000);
+
+        pieChart.addEventListener('click', function () {
+            const percentages = [30, 45, 60, 75, 90];
+            const currentIndex = percentages.indexOf(percentage);
+            const nextIndex = (currentIndex + 1) % percentages.length;
+            updatePieChart(percentages[nextIndex]);
+        });
+
+        pieChart.addEventListener('mouseenter', function () {
+            let existing = pieChart.querySelector('.pie-tooltip');
+            if (existing) existing.remove();
+
+            const tooltip = document.createElement('div');
+            tooltip.className = 'pie-tooltip';
+            tooltip.textContent = `Click to change (Current: ${percentage}%)`;
+            tooltip.style.position = 'absolute';
+            tooltip.style.backgroundColor = 'rgba(0,0,0,0.8)';
+            tooltip.style.color = 'white';
+            tooltip.style.padding = '5px 10px';
+            tooltip.style.borderRadius = '4px';
+            tooltip.style.fontSize = '12px';
+            tooltip.style.zIndex = '100';
+            tooltip.style.bottom = '100%';
+            tooltip.style.left = '50%';
+            tooltip.style.transform = 'translateX(-50%)';
+            tooltip.style.whiteSpace = 'nowrap';
+
+            this.appendChild(tooltip);
+
+            pieChart.addEventListener('mouseleave', function () {
+                tooltip.remove();
+            }, { once: true });
+        });
+    }
+
+    // Mobile menu toggle
+    if (menuToggle && sidebar) {
+        menuToggle.addEventListener('click', function () {
+            sidebar.classList.toggle('active');
+        });
+    }
+
+    // Submenu toggles
+    const navLinks = document.querySelectorAll('.nav-link[data-toggle="collapse"]');
+    navLinks.forEach(link => {
+        link.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = this.getAttribute('href');
+            const submenu = document.querySelector(target);
+            if (!submenu) return;
+
+            submenu.classList.toggle('show');
+            const arrow = this.querySelector('.arrow');
+            if (arrow) {
+                arrow.classList.toggle('fa-angle-down');
+                arrow.classList.toggle('fa-angle-up');
+            }
+            this.classList.toggle('collapsed');
+        });
+    });
+
+    // Ripple effect for buttons
+    document.addEventListener('click', function (e) {
+        const btn = e.target.classList.contains('btn') ? e.target : e.target.closest('.btn');
+        if (!btn) return;
+
+        const rect = btn.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        const ripple = document.createElement('span');
+        ripple.classList.add('ripple');
+        ripple.style.left = `${x}px`;
+        ripple.style.top = `${y}px`;
+
+        btn.appendChild(ripple);
+        setTimeout(() => ripple.remove(), 600);
+    });
+
+    // User avatar hover effect
+    const userAvatar = document.getElementById('userAvatar');
+    if (userAvatar) {
+        userAvatar.addEventListener('mouseenter', function () {
+            this.style.transform = 'rotate(15deg) scale(1.1)';
+            this.style.background = 'rgba(255, 215, 0, 0.2)';
+        });
+
+        userAvatar.addEventListener('mouseleave', function () {
+            this.style.transform = '';
+            this.style.background = 'rgba(255, 215, 0, 0.1)';
+        });
+    }
+});
